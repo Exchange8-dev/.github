@@ -63,7 +63,7 @@ match your operational needs.
 | Repository | Description |
 |---|---|
 | `exchange8-eexchange` | Member/trader-facing exchange portal |
-| `exchange8-admin` | Vertical admin console (RFW) |
+| `exchange8-admin` | Vertical admin console (SDUI) |
 
 ## Platform Dependencies
 
