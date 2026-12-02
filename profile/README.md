@@ -4,7 +4,7 @@
 
 **Built on [Sentin8](https://sentin8.dev), which is [OpenID Certified](https://sentin8.dev/certification)** - the platform underneath this vertical is certified by the OpenID Foundation.
 
-Exchange8 is the securities exchange vertical of the Sentin8 platform - a complete trading venue: from market data ingestion and order matching through clearing, margining, settlement, and regulatory surveillance. Built as independent Rust services composed on top of the Sentin8 platform for identity, events, workflows, scheduling, and storage.
+Exchange8 is the securities exchange vertical of the Sentin8 platform - a complete trading venue: from market data ingestion and order matching through clearing, margining, settlement, and regulatory surveillance. Built as independent services composed on top of the Sentin8 platform for identity, events, workflows, scheduling, and storage.
 
 ## Infrastructure independence
 
