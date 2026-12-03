@@ -43,27 +43,34 @@ match your operational needs.
 
 | Service | Domain | What it does |
 |---|---|---|
-| **Exchange8:Gateway** | Market Access | Order routing, session management, market data distribution to participants |
-| **Exchange8:ME** | Member Management | Member onboarding, permissions, role assignment, session controls |
-| **Exchange8:OMS** | Order Management System | Order lifecycle (create/cancel/replace), order books, matching engine interface |
-| **Exchange8:MD** | Market Data | Consolidated quotes, ladders, depth of book, SSE streaming to subscribers |
-| **Exchange8:VFeeds** | External Feeds | Market data vendor adapters (Bloomberg, Refinitiv, etc.), normalization |
-| **Exchange8:SOR** | Smart Order Router | Order routing logic, smart order execution, venue distribution |
-| **Exchange8:Clearing** | Clearing | Trade confirmation, netting, clearinghouse interfaces, trade validation |
-| **Exchange8:Margin** | Margin Management | Initial/variation margin calculation, margin calls, collateral management |
-| **Exchange8:Settlement** | Settlement | Delivery vs. payment (DVP), cash settlement, reconciliations, corporate actions |
-| **Exchange8:RefData** | Reference Data | Instruments, markets, symbols, fee schedules, holiday calendars |
-| **Exchange8:RFQ** | Request for Quote | RFQ workflow, quote negotiation, block trading, voice/chat integration |
-| **Exchange8:Risk** | Pre-Trade Risk | Real-time risk checks, exposure limits, position limits, credit limits |
-| **Exchange8:Regulatory** | Regulatory Reporting | Trade reporting, regulatory filings, compliance workflows |
-| **Exchange8:Surveillance** | Market Surveillance | Trade surveillance, pattern detection, anomaly monitoring, alert management |
+| **[Exchange8:Gateway](https://github.com/Exchange8-dev/exchange8-gateway)** | Market Access | Order routing, session management, market data distribution to participants |
+| **[Exchange8:ME](https://github.com/Exchange8-dev/exchange8-me)** | Member Management | Member onboarding, permissions, role assignment, session controls |
+| **[Exchange8:OMS](https://github.com/Exchange8-dev/exchange8-oms)** | Order Management System | Order lifecycle (create/cancel/replace), order books, matching engine interface |
+| **[Exchange8:MD](https://github.com/Exchange8-dev/exchange8-md)** | Market Data | Consolidated quotes, ladders, depth of book, SSE streaming to subscribers |
+| **[Exchange8:VFeeds](https://github.com/Exchange8-dev/exchange8-vfeeds)** | External Feeds | Market data vendor adapters (Bloomberg, Refinitiv, etc.), normalization |
+| **[Exchange8:SOR](https://github.com/Exchange8-dev/exchange8-sor)** | Smart Order Router | Order routing logic, smart order execution, venue distribution |
+| **[Exchange8:Clearing](https://github.com/Exchange8-dev/exchange8-clearing)** | Clearing | Trade confirmation, netting, clearinghouse interfaces, trade validation |
+| **[Exchange8:Margin](https://github.com/Exchange8-dev/exchange8-margin)** | Margin Management | Initial/variation margin calculation, margin calls, collateral management |
+| **[Exchange8:Settlement](https://github.com/Exchange8-dev/exchange8-settlement)** | Settlement | Delivery vs. payment (DVP), cash settlement, reconciliations, corporate actions |
+| **[Exchange8:RefData](https://github.com/Exchange8-dev/exchange8-refdata)** | Reference Data | Instruments, markets, symbols, fee schedules, holiday calendars |
+| **[Exchange8:RFQ](https://github.com/Exchange8-dev/exchange8-rfq)** | Request for Quote | RFQ workflow, quote negotiation, block trading, voice/chat integration |
+| **[Exchange8:Risk](https://github.com/Exchange8-dev/exchange8-risk)** | Pre-Trade Risk | Real-time risk checks, exposure limits, position limits, credit limits |
+| **[Exchange8:Regulatory](https://github.com/Exchange8-dev/exchange8-regulatory)** | Regulatory Reporting | Trade reporting, regulatory filings, compliance workflows |
+| **[Exchange8:Surveillance](https://github.com/Exchange8-dev/exchange8-surveillance)** | Market Surveillance | Trade surveillance, pattern detection, anomaly monitoring, alert management |
 
 ## Flutter Apps
 
 | Repository | Description |
 |---|---|
-| `exchange8-eexchange` | Member/trader-facing exchange portal |
+| [`exchange8-eexchange`](https://github.com/Exchange8-dev/exchange8-eexchange) | Member/trader-facing exchange portal |
 | `exchange8-admin` | Vertical admin console (SDUI) |
+
+## SDK & Tooling
+
+| Repository | Contents |
+|---|---|
+| [`exchange8-sdk`](https://github.com/Exchange8-dev/exchange8-sdk) | The `exchange8` facade crate: typed clients and wire contracts for every exchange8 service |
+| [`exchange8-site`](https://github.com/Exchange8-dev/exchange8-site) | The public website at [exchange8.dev](https://exchange8.dev) |
 
 ## Platform Dependencies
 
@@ -71,15 +78,15 @@ Exchange8 depends on these Sentin8 platform services for cross-cutting concerns:
 
 | Platform Service | What Exchange8 gets from it | Dependency direction |
 |---|---|---|
-| **Sentin8:Auth** | Identity, sign-in, token issuance (user + M2M), JWKS, RBAC authorization | exchange8 → Auth (verification + M2M identity) |
-| **Sentin8:BFF** | Proxy, delegation gateway, client session custody, token attach | exchange8 ← BFF (user tokens proxied to services) |
-| **Sentin8:Bus** | Durable event transport, producer outbox relay, consumer DLQ, SSE push | exchange8 → Bus (produce + consume domain events) |
-| **Sentin8:Flow** | Multi-step workflow orchestration with retries and wait states | exchange8 → Flow (workflow execution) |
-| **Sentin8:Cron** | Recurring job scheduling (EOD processing, margin calls) | exchange8 → Cron (schedule registration) |
-| **Sentin8:Func** | Tenant-authored executable hooks | exchange8 ← Func (proxy-back handlers for hooks) |
-| **Sentin8:Storage** | Object/file storage (trade confirmations, settlement documents) | exchange8 → Storage (document PUT/GET) |
-| **Sentin8:Stat** | Business metrics aggregation and telemetry | exchange8 → Stat (event ingestion) |
-| **Sentin8:Sys** | Organization/environment lifecycle, service enablement | exchange8 → Sys (env-init events) |
+| **[Sentin8:Auth](https://github.com/Sentin8/sentin8-auth)** | Identity, sign-in, token issuance (user + M2M), JWKS, RBAC authorization | exchange8 → Auth (verification + M2M identity) |
+| **[Sentin8:BFF](https://github.com/Sentin8/sentin8-bff)** | Proxy, delegation gateway, client session custody, token attach | exchange8 ← BFF (user tokens proxied to services) |
+| **[Sentin8:Bus](https://github.com/Sentin8/sentin8-bus)** | Durable event transport, producer outbox relay, consumer DLQ, SSE push | exchange8 → Bus (produce + consume domain events) |
+| **[Sentin8:Flow](https://github.com/Sentin8/sentin8-flow)** | Multi-step workflow orchestration with retries and wait states | exchange8 → Flow (workflow execution) |
+| **[Sentin8:Cron](https://github.com/Sentin8/sentin8-cron)** | Recurring job scheduling (EOD processing, margin calls) | exchange8 → Cron (schedule registration) |
+| **[Sentin8:Func](https://github.com/Sentin8/sentin8-func)** | Tenant-authored executable hooks | exchange8 ← Func (proxy-back handlers for hooks) |
+| **[Sentin8:Storage](https://github.com/Sentin8/sentin8-storage)** | Object/file storage (trade confirmations, settlement documents) | exchange8 → Storage (document PUT/GET) |
+| **[Sentin8:Stat](https://github.com/Sentin8/sentin8-stat)** | Business metrics aggregation and telemetry | exchange8 → Stat (event ingestion) |
+| **[Sentin8:Sys](https://github.com/Sentin8/sentin8-sys)** | Organization/environment lifecycle, service enablement | exchange8 → Sys (env-init events) |
 
 ## Key Invariants
 
